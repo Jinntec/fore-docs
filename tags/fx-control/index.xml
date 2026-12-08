@@ -67,6 +67,11 @@ instead wraps such a control and binds it to a data node in the model with the h
  &lt;td>-&lt;/td>
  &lt;/tr>
  &lt;tr>
+ &lt;td>src&lt;/td>
+ &lt;td>URL pointing to HTML page containing &lt;code>fx-fore&lt;/code> element that gets imported as widget&lt;/td>
+ &lt;td>-&lt;/td>
+ &lt;/tr>
+ &lt;tr>
  &lt;td>update-event&lt;/td>
  &lt;td>optional event name when to trigger updating of bound node.&lt;/td>
  &lt;td>blur&lt;/td>
@@ -75,11 +80,6 @@ instead wraps such a control and binds it to a data node in the model with the h
  &lt;td>&lt;/td>
  &lt;td>&amp;rsquo;enter&amp;rsquo; can be used to catch enter key&lt;/td>
  &lt;td>&lt;/td>
- &lt;/tr>
- &lt;tr>
- &lt;td>url&lt;/td>
- &lt;td>URL pointing to HTML page containing &lt;code>fx-fore&lt;/code> element that gets imported as widget&lt;/td>
- &lt;td>-&lt;/td>
  &lt;/tr>
  &lt;tr>
  &lt;td>value-prop&lt;/td>
