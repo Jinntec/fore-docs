@@ -85,6 +85,22 @@ This happens even before the UI is created and afterwards processsing will conti
 > XML namespaces are fully supported. To resolve namespaces these must be declared on the `<fx-fore>` element. `<fx-fore xmlns:foo="bar">`.
 
 
+### no-create
+
+Sometimes a document has many optional nodes (e.g. `0..*` lists) and creating all of them would clutter the UI. Add `no-create` to a bound element (`fx-control`, `fx-group`, `fx-repeat`, ...) to exclude it from `create-nodes`:
+
+```html
+<fieldset>
+    <legend>Telecoms (optional)</legend>
+    <fx-repeat id="telecoms" ref="telecoms/telecom" no-create>
+        <template>...</template>
+    </fx-repeat>
+    <fx-trigger><button>add</button><fx-insert ref="telecoms/telecom" origin="#telecoms"></fx-insert></fx-trigger>
+</fieldset>
+```
+
+The repeat stays empty until a row is added, while the fieldset and the add trigger remain. Controls inside a `no-create` element do not create its node either, as long as that node does not exist. Where it does exist (e.g. repeat rows), they are handled as usual. See the [create-nodes demo]({{% siteparam "demoUrl" %}}create-nodes.html).
+
 ## Examples
 
 * All <a href="{{% siteparam "demoUrl" %}}" target="_blank">Demo</a> files

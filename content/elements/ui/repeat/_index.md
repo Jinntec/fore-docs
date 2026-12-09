@@ -19,6 +19,7 @@ will be created that will contain the evaluated template as content.
 |------|-------------| 
 | id | identifier for repeat |
 | ***ref*** | XPath reference pointing to the bound node | - |
+| no-create | In `create-nodes` mode, do not create the node(s) this repeat is bound to. The repeat stays empty until rows are added, e.g. with `fx-insert`; the markup around it (fieldset, add trigger) remains. See [create-nodes](../../fore/#no-create). | - |
 | size | Caps how many `fx-repeatitem` elements are materialized from the (always-complete) bound nodeset. Without `virtual`, this is a growing prefix cap: a trailing sentinel reveals the next `size` items via `IntersectionObserver` as the user scrolls, and once rendered, rows are never un-rendered. With `virtual`, `size` instead becomes the size of a sliding window. Omit for full, uncapped rendering (the default). | - |
 | virtual | Opt-in true windowed virtualization, only meaningful together with a finite `size`. Instead of an ever-growing prefix, the DOM stays bounded at roughly `size` rows regardless of nodeset size: scrolling down appends rows below and evicts rows from the top; scrolling up prepends rows above and evicts from the bottom. `virtual` without `size` is ignored (behaves as fully uncapped). | - |
 

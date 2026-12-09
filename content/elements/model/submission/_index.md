@@ -31,7 +31,7 @@ Send and receive data.
 | serialization | 'none' or 'xml' at this point | xml |
 | target | selector in CSS selector syntax. valid only when replace is 'target'.  | |
 | targetref | XPath pointing to target node when `replace="instance"` | |
-| validate | Boolean to turn validator mode on/off | true |
+| validate | Boolean to turn validator mode on/off. See [Validation](#validation). | true |
 
  
 ## Events
@@ -40,6 +40,29 @@ Send and receive data.
 | submit | dispatch before submission takes place |
 | submit-error | dispatched if the request returned an error |
 | submit-done | dispatched when submission was successfully completed |
+
+## Validation
+
+With `validate="true"` (the default) the submission checks the data it is about to send before the request is made.
+If any of that data is invalid (`constraint`, `required`, or an invalid native widget value) the submission is aborted,
+no request is sent and `submit-error` is dispatched.
+
+Only the **submitted data** is validated:
+
+* with a `ref`, the node it selects and everything below it
+* without a `ref`, the root of the default instance (the first `fx-instance` of the model) - this is the default binding
+* an empty `ref=""` behaves exactly like no `ref`. The authoring check flags it; omit the attribute or write `ref="."` instead
+
+Invalid nodes elsewhere - in other parts of the same instance outside the `ref` subtree, or in other instances - do
+not block the submission. A request without a body (e.g. `DELETE`) therefore only needs the default instance root
+to be valid. Use `validate="false"` to skip validation entirely.
+
+JSON instances have no DOM node to scope to, so a submission using one validates the whole model.
+
+{{% notice note %}}
+Scoped validation applies to Fore versions after 5.2.0. Up to and including 5.2.0 the whole model was validated, so an
+invalid field anywhere blocked every submission with `validate="true"`.
+{{% /notice %}}
 
 ## Setting headers
 
