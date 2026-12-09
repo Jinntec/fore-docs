@@ -215,7 +215,7 @@ with a &lt;code>class=&amp;quot;widget&amp;quot;&lt;/code>.&lt;/p></description>
 &lt;h2 id="examples">Examples&lt;/h2>
 &lt;ul>
 &lt;li>&lt;a href="https://jinntec.github.io/Fore/demo/controls/fx-dialog.html">fx-dialog&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>Group</title><link>https://jinntec.github.io/fore-docs/elements/ui/group/</link><pubDate>Tue, 08 Dec 2026 23:16:22 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/ui/group/</guid><description>&lt;h2 id="description">Description&lt;/h2>
+&lt;/ul></description></item><item><title>&lt;fx-group></title><link>https://jinntec.github.io/fore-docs/elements/ui/group/</link><pubDate>Tue, 08 Dec 2026 23:16:22 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/ui/group/</guid><description>&lt;h2 id="description">Description&lt;/h2>
 &lt;p>Groups UI elements and can set a common binding context for them. The group
 handles relevance for its whole subtree.&lt;/p>
 &lt;p>When &lt;code>ref&lt;/code> is set, it becomes the context node for all child elements. Their
