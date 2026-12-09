@@ -26,9 +26,9 @@ instead wraps such a control and binds it to a data node in the model with the h
 | on-demand | boolean attribute which hides control from view | - |
 | ***ref***    | XPath reference pointing to the bound node | - |
 | shadow       | marker attribute to attach Fore control to shadowDOM instead of lightDOM | - |
+| src          | URL pointing to HTML page containing `fx-fore` element that gets imported as widget | - |
 | update-event | optional event name when to trigger updating of bound node. | blur |
 |              | 'enter' can be used to catch enter key | |
-| url          | URL pointing to HTML page containing `fx-fore` element that gets imported as widget | - |
 | value-prop   | optional property name used to set the value of the widget (default:'value') | value |
 
 ## Attributes on widgets
