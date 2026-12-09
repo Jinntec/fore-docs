@@ -331,7 +331,16 @@ with a &lt;code>class=&amp;quot;widget&amp;quot;&lt;/code>.&lt;/p></description>
 &lt;h2 id="examples">Examples&lt;/h2>
 &lt;ul>
 &lt;li>&lt;a href="https://jinntec.github.io/Fore/demo/controls/fx-dialog.html">fx-dialog&lt;/a>&lt;/li>
-&lt;/ul></description></item><item><title>&lt;fx-include></title><link>https://jinntec.github.io/fore-docs/elements/ui/include/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://jinntec.github.io/fore-docs/elements/ui/include/</guid><description>&lt;h2 id="description">Description&lt;/h2>
+&lt;/ul></description></item><item><title>Group</title><link>https://jinntec.github.io/fore-docs/elements/ui/group/</link><pubDate>Tue, 08 Dec 2026 23:16:22 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/ui/group/</guid><description>&lt;h2 id="description">Description&lt;/h2>
+&lt;p>Groups UI elements and can set a common binding context for them. The group
+handles relevance for its whole subtree.&lt;/p>
+&lt;p>When &lt;code>ref&lt;/code> is set, it becomes the context node for all child elements. Their
+&lt;code>ref&lt;/code> expressions are then evaluated relative to the group&amp;rsquo;s node. Without
+&lt;code>ref&lt;/code>, the group just structures the page. This is allowed and causes no
+warning.&lt;/p>
+&lt;p>&lt;code>fx-group&lt;/code> extends &lt;a href="https://jinntec.github.io/fore-docs/elements/ui/container/">&lt;code>fx-container&lt;/code>&lt;/a>.
+Like every container, it reacts only to the &lt;code>relevant&lt;/code> facet of its bound
+node, not to value, validity, &lt;code>required&lt;/code> or &lt;code>readonly&lt;/code>.&lt;/p></description></item><item><title>&lt;fx-include></title><link>https://jinntec.github.io/fore-docs/elements/ui/include/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://jinntec.github.io/fore-docs/elements/ui/include/</guid><description>&lt;h2 id="description">Description&lt;/h2>
 &lt;p>&lt;code>&amp;lt;fx-include&amp;gt;&lt;/code> lazily loads markup from a local template or external HTML source into its own light DOM immediately or when a configured event occurs.&lt;/p>
 &lt;p>Inclusion can be immediate or be triggered by an event. It can be &amp;lsquo;one-time&amp;rsquo; or reloadable. Either inline templates and external sources are supported.&lt;/p>
 &lt;p>Motivations to use &lt;code>&amp;lt;fx-include&amp;gt;&lt;/code> are:&lt;/p>
@@ -606,16 +615,7 @@ an action when activated.&lt;/p>
  &lt;/tr>
  &lt;/tbody>
 &lt;/table>
-&lt;p>Individual action children can restrict which of the two triggering events they respond to via their own &lt;code>event&lt;/code> attribute (e.g. &lt;code>event=&amp;quot;click&amp;quot;&lt;/code> on one action while others in the same trigger run for either) - see the action elements&amp;rsquo; own docs.&lt;/p></description></item><item><title>Group</title><link>https://jinntec.github.io/fore-docs/elements/ui/group/</link><pubDate>Tue, 08 Dec 2026 23:16:22 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/ui/group/</guid><description>&lt;h2 id="description">Description&lt;/h2>
-&lt;p>Groups UI elements and can set a common binding context for them. The group
-handles relevance for its whole subtree.&lt;/p>
-&lt;p>When &lt;code>ref&lt;/code> is set, it becomes the context node for all child elements. Their
-&lt;code>ref&lt;/code> expressions are then evaluated relative to the group&amp;rsquo;s node. Without
-&lt;code>ref&lt;/code>, the group just structures the page. This is allowed and causes no
-warning.&lt;/p>
-&lt;p>&lt;code>fx-group&lt;/code> extends &lt;a href="https://jinntec.github.io/fore-docs/elements/ui/container/">&lt;code>fx-container&lt;/code>&lt;/a>.
-Like every container, it reacts only to the &lt;code>relevant&lt;/code> facet of its bound
-node, not to value, validity, &lt;code>required&lt;/code> or &lt;code>readonly&lt;/code>.&lt;/p></description></item><item><title>&lt;fx-instance></title><link>https://jinntec.github.io/fore-docs/elements/model/instance/</link><pubDate>Tue, 14 Dec 2021 17:41:11 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/model/instance/</guid><description>&lt;h2 id="description">Description&lt;/h2>
+&lt;p>Individual action children can restrict which of the two triggering events they respond to via their own &lt;code>event&lt;/code> attribute (e.g. &lt;code>event=&amp;quot;click&amp;quot;&lt;/code> on one action while others in the same trigger run for either) - see the action elements&amp;rsquo; own docs.&lt;/p></description></item><item><title>&lt;fx-instance></title><link>https://jinntec.github.io/fore-docs/elements/model/instance/</link><pubDate>Tue, 14 Dec 2021 17:41:11 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/model/instance/</guid><description>&lt;h2 id="description">Description&lt;/h2>
 &lt;p>Holds the data of the model. A &lt;code>fx-model&lt;/code> may have as many &lt;code>fx-instance&lt;/code> elements as
 necessary.&lt;/p>
 &lt;h2 id="attributes">Attributes&lt;/h2>
