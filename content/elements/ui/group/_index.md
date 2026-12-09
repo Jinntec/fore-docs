@@ -1,5 +1,5 @@
 ---
-title: "Group"
+title: "<fx-group>"
 menuTitle: "<fx-group>"
 date: 2026-12-08T23:16:22+01:00
 tags: [elements, ui]
