@@ -107,7 +107,7 @@
  &lt;/tr>
  &lt;tr>
  &lt;td>validate&lt;/td>
- &lt;td>Boolean to turn validator mode on/off&lt;/td>
+ &lt;td>Boolean to turn validator mode on/off. See &lt;a href="#validation">Validation&lt;/a>.&lt;/td>
  &lt;td>true&lt;/td>
  &lt;/tr>
  &lt;/tbody>
@@ -135,7 +135,7 @@
  &lt;/tr>
  &lt;/tbody>
 &lt;/table>
-&lt;h2 id="setting-headers">Setting headers&lt;/h2>
-&lt;p>To set headers in submissions there&amp;rsquo;s the &lt;code>&amp;lt;fx-header&amp;gt;&lt;/code> element. It has to be a direct child of the respective submission and
-has the &lt;code>name&lt;/code> and &lt;code>value&lt;/code> attributes to specify the desired header. The &lt;code>value&lt;/code> attribute can use an XPath to point to the value.
-If a plain string is wanted it has to be enclosed within tickles.&lt;/p></description></item></channel></rss>
+&lt;h2 id="validation">Validation&lt;/h2>
+&lt;p>With &lt;code>validate=&amp;quot;true&amp;quot;&lt;/code> (the default) the submission checks the data it is about to send before the request is made.
+If any of that data is invalid (&lt;code>constraint&lt;/code>, &lt;code>required&lt;/code>, or an invalid native widget value) the submission is aborted,
+no request is sent and &lt;code>submit-error&lt;/code> is dispatched.&lt;/p></description></item></channel></rss>

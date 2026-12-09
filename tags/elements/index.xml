@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Elements on Fore Documentation</title><link>https://jinntec.github.io/fore-docs/tags/elements/</link><description>Recent content in Elements on Fore Documentation</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Tue, 21 Jul 2026 12:00:00 +0200</lastBuildDate><atom:link href="https://jinntec.github.io/fore-docs/tags/elements/index.xml" rel="self" type="application/rss+xml"/><item><title>&lt;fx-action></title><link>https://jinntec.github.io/fore-docs/elements/actions/action/</link><pubDate>Tue, 14 Dec 2021 17:41:11 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/actions/action/</guid><description>&lt;h3 id="description">Description&lt;/h3>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Elements on Fore Documentation</title><link>https://jinntec.github.io/fore-docs/tags/elements/</link><description>Recent content in Elements on Fore Documentation</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Tue, 08 Dec 2026 23:16:22 +0100</lastBuildDate><atom:link href="https://jinntec.github.io/fore-docs/tags/elements/index.xml" rel="self" type="application/rss+xml"/><item><title>&lt;fx-action></title><link>https://jinntec.github.io/fore-docs/elements/actions/action/</link><pubDate>Tue, 14 Dec 2021 17:41:11 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/actions/action/</guid><description>&lt;h3 id="description">Description&lt;/h3>
 &lt;p>&lt;code>&amp;lt;fx-action&amp;gt;&lt;/code> is a container action element that can take other actions
 as children and defer their update cycle to the end of the action block.&lt;/p>
 &lt;p>This is useful when you e.g. want to set several values at once without the cost of
@@ -522,6 +522,10 @@ will be created that will contain the evaluated template as content.&lt;/p>
  &lt;td>XPath reference pointing to the bound node&lt;/td>
  &lt;/tr>
  &lt;tr>
+ &lt;td>no-create&lt;/td>
+ &lt;td>In &lt;code>create-nodes&lt;/code> mode, do not create the node(s) this repeat is bound to. The repeat stays empty until rows are added, e.g. with &lt;code>fx-insert&lt;/code>; the markup around it (fieldset, add trigger) remains. See &lt;a href="../../fore/#no-create">create-nodes&lt;/a>.&lt;/td>
+ &lt;/tr>
+ &lt;tr>
  &lt;td>size&lt;/td>
  &lt;td>Caps how many &lt;code>fx-repeatitem&lt;/code> elements are materialized from the (always-complete) bound nodeset. Without &lt;code>virtual&lt;/code>, this is a growing prefix cap: a trailing sentinel reveals the next &lt;code>size&lt;/code> items via &lt;code>IntersectionObserver&lt;/code> as the user scrolls, and once rendered, rows are never un-rendered. With &lt;code>virtual&lt;/code>, &lt;code>size&lt;/code> instead becomes the size of a sliding window. Omit for full, uncapped rendering (the default).&lt;/td>
  &lt;/tr>
@@ -602,7 +606,16 @@ an action when activated.&lt;/p>
  &lt;/tr>
  &lt;/tbody>
 &lt;/table>
-&lt;p>Individual action children can restrict which of the two triggering events they respond to via their own &lt;code>event&lt;/code> attribute (e.g. &lt;code>event=&amp;quot;click&amp;quot;&lt;/code> on one action while others in the same trigger run for either) - see the action elements&amp;rsquo; own docs.&lt;/p></description></item><item><title>&lt;fx-instance></title><link>https://jinntec.github.io/fore-docs/elements/model/instance/</link><pubDate>Tue, 14 Dec 2021 17:41:11 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/model/instance/</guid><description>&lt;h2 id="description">Description&lt;/h2>
+&lt;p>Individual action children can restrict which of the two triggering events they respond to via their own &lt;code>event&lt;/code> attribute (e.g. &lt;code>event=&amp;quot;click&amp;quot;&lt;/code> on one action while others in the same trigger run for either) - see the action elements&amp;rsquo; own docs.&lt;/p></description></item><item><title>Group</title><link>https://jinntec.github.io/fore-docs/elements/ui/group/</link><pubDate>Tue, 08 Dec 2026 23:16:22 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/ui/group/</guid><description>&lt;h2 id="description">Description&lt;/h2>
+&lt;p>Groups UI elements and can set a common binding context for them. The group
+handles relevance for its whole subtree.&lt;/p>
+&lt;p>When &lt;code>ref&lt;/code> is set, it becomes the context node for all child elements. Their
+&lt;code>ref&lt;/code> expressions are then evaluated relative to the group&amp;rsquo;s node. Without
+&lt;code>ref&lt;/code>, the group just structures the page. This is allowed and causes no
+warning.&lt;/p>
+&lt;p>&lt;code>fx-group&lt;/code> extends &lt;a href="https://jinntec.github.io/fore-docs/elements/ui/container/">&lt;code>fx-container&lt;/code>&lt;/a>.
+Like every container, it reacts only to the &lt;code>relevant&lt;/code> facet of its bound
+node, not to value, validity, &lt;code>required&lt;/code> or &lt;code>readonly&lt;/code>.&lt;/p></description></item><item><title>&lt;fx-instance></title><link>https://jinntec.github.io/fore-docs/elements/model/instance/</link><pubDate>Tue, 14 Dec 2021 17:41:11 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/model/instance/</guid><description>&lt;h2 id="description">Description&lt;/h2>
 &lt;p>Holds the data of the model. A &lt;code>fx-model&lt;/code> may have as many &lt;code>fx-instance&lt;/code> elements as
 necessary.&lt;/p>
 &lt;h2 id="attributes">Attributes&lt;/h2>
@@ -757,7 +770,7 @@ necessary.&lt;/p>
  &lt;/tr>
  &lt;tr>
  &lt;td>validate&lt;/td>
- &lt;td>Boolean to turn validator mode on/off&lt;/td>
+ &lt;td>Boolean to turn validator mode on/off. See &lt;a href="#validation">Validation&lt;/a>.&lt;/td>
  &lt;td>true&lt;/td>
  &lt;/tr>
  &lt;/tbody>
@@ -785,7 +798,7 @@ necessary.&lt;/p>
  &lt;/tr>
  &lt;/tbody>
 &lt;/table>
-&lt;h2 id="setting-headers">Setting headers&lt;/h2>
-&lt;p>To set headers in submissions there&amp;rsquo;s the &lt;code>&amp;lt;fx-header&amp;gt;&lt;/code> element. It has to be a direct child of the respective submission and
-has the &lt;code>name&lt;/code> and &lt;code>value&lt;/code> attributes to specify the desired header. The &lt;code>value&lt;/code> attribute can use an XPath to point to the value.
-If a plain string is wanted it has to be enclosed within tickles.&lt;/p></description></item></channel></rss>
+&lt;h2 id="validation">Validation&lt;/h2>
+&lt;p>With &lt;code>validate=&amp;quot;true&amp;quot;&lt;/code> (the default) the submission checks the data it is about to send before the request is made.
+If any of that data is invalid (&lt;code>constraint&lt;/code>, &lt;code>required&lt;/code>, or an invalid native widget value) the submission is aborted,
+no request is sent and &lt;code>submit-error&lt;/code> is dispatched.&lt;/p></description></item></channel></rss>

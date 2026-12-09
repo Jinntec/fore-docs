@@ -48,6 +48,10 @@ will be created that will contain the evaluated template as content.&lt;/p>
  &lt;td>XPath reference pointing to the bound node&lt;/td>
  &lt;/tr>
  &lt;tr>
+ &lt;td>no-create&lt;/td>
+ &lt;td>In &lt;code>create-nodes&lt;/code> mode, do not create the node(s) this repeat is bound to. The repeat stays empty until rows are added, e.g. with &lt;code>fx-insert&lt;/code>; the markup around it (fieldset, add trigger) remains. See &lt;a href="../../fore/#no-create">create-nodes&lt;/a>.&lt;/td>
+ &lt;/tr>
+ &lt;tr>
  &lt;td>size&lt;/td>
  &lt;td>Caps how many &lt;code>fx-repeatitem&lt;/code> elements are materialized from the (always-complete) bound nodeset. Without &lt;code>virtual&lt;/code>, this is a growing prefix cap: a trailing sentinel reveals the next &lt;code>size&lt;/code> items via &lt;code>IntersectionObserver&lt;/code> as the user scrolls, and once rendered, rows are never un-rendered. With &lt;code>virtual&lt;/code>, &lt;code>size&lt;/code> instead becomes the size of a sliding window. Omit for full, uncapped rendering (the default).&lt;/td>
  &lt;/tr>
