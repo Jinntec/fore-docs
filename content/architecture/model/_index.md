@@ -222,57 +222,63 @@ Listed in `CHANGELOG.md`; the ones that can change what a form shows or accepts:
 ## Insert in the model and on a page
 
 The model has one method for inserting, `insert(spec)`; a page has `fx-insert`, `fx-append` and
-`fx-insertchild`. This is not an oversight. The model takes data in and gives changes out: it knows
-nodes and values, and no page, repeats or templates. What the page actions do beyond placing a copy
-of a node is the work of the page, and the model reports its result as a changeset (`structure`,
-`restructured`) instead.
+`fx-insertchild`. **The same insert gives the same data and the same error message in both.** A
+second layer of validation can read a page on a server, take the model out of it and run the same
+actions: what it does must never differ from what the page did. `test/insert-parity.test.js` runs
+`fx-insert` on a page and `insert()` of the model with the same attributes, on the same XML and
+JSON data, and compares the data and the messages. A difference is a bug in one of them.
 
-`insert(spec)` takes `ref`, `origin`, `at`, `position` (`before` or `after`), `context` and
-`keepValues`. It copies a node (XML) or a value (JSON) next to the node `ref` selects, and gives the
-new node the facets of the binds which select it.
+`insert(spec)` takes `ref`, `origin`, `at`, `position`, `context` and `keepValues`, like the
+attributes of `fx-insert`:
 
-| | model `insert()` | `fx-insert` on a page |
-|---|---|---|
-| origin | an XPath expression selecting the node to copy, a node (XML), or any value (JSON: taken as it is, the string `'{...}'` is no JSON literal) | the same, and a JSON literal (`origin="{...}"`), a lens (`origin="?a?b"`), `template="id"` or an inline `<template>` with JSON, and `origin="#repeat-id"` (the data template of a repeat in create-nodes mode) |
-| no origin | the last selected node or array member is copied and emptied, unless `keepValues` | the same |
-| `position` | `before`, `after` | `before`, `after`; for JSON arrays also `first`, `last` |
-| `at` | 1-based, a number or an expression, clamped to what exists: `at=5` of 3 nodes appends, `at=0` inserts first | 1-based expression. Out of range (`at=5` of 3 nodes, `at=0`) inserts nothing and logs an XPath error (`count(preceding::*)` on a sequence) |
-| `context` | only where `ref` selects nothing: the node the new one is appended to (default: the root) | takes precedence over `ref`. With `position="after"` and a `ref` the node is appended to the in-scope node, not put after the reference |
-| `ref` selects nothing | appended to `context` or the root. A multi-step `ref` (`a/b`) does not create `a`. Without an `origin` nothing can be copied: the data stays and `errors` says so | the same, and in create-nodes mode the missing parent steps are created. Without an `origin` nothing happens, silently |
-| repeats | none: `index()` is UI state, set by the caller | sets the `index` of the repeat of `at="index('id')"` or the enclosing repeat to the new row |
-| events | none, the changeset says what changed | `execute-action`, `insert` and `index-changed`, which repeats use for their rows (windows, index) |
-| readonly data | refused, listed in `errors` of the result | refused with a console warning |
-| attributes | no insert next to an attribute (error) | |
-| result | the changeset | the paths of the new nodes, then a refresh of the page |
+- `at` is 1-based, a number or an expression. Out of range is the first or the last node; no `at`
+  is the last. `position` is `before` or `after`; for a JSON array also `first` and `last`.
+- `context` is where every expression starts, and the parent if `ref` selects nothing (default: the
+  root). The new node goes next to the node `ref` selects, also with a `context`.
+- Without `origin` the last node or array member is copied and emptied, unless `keepValues`.
+  `origin` is an XPath expression selecting the node to copy, or a node. For JSON it is a value, a
+  JSON literal (`{...}`) or a lookup (`?a?b`).
+- A `ref` which selects nothing appends to `context` or the root. A multi-step `ref` (`a/b`) does
+  not create `a`.
+- For JSON `ref` names the array (`?rows`), or one of its members (`?rows?2`) next to which the
+  value goes. `?rows?*` and anything which is not a lookup name no array.
 
-What is **not possible** in the standalone model, and where to put it instead:
+What goes wrong is said in the same words on both sides, from `src/model/messages.js`: the model
+lists it in `errors` of its result, a page dispatches an `error` event on the action and logs a
+warning.
 
-- Inserting from the data template of a repeat (`origin="#repeat"`), and `fx-append`, which builds a
-  node from the markup of a template. Pass the node or value as `origin`.
-- Creating the missing parents of the new node (create-nodes), and `fx-insertchild` (an element by
-  name). Create the structure first, or insert a node which has it.
-- Moving the index of a repeat. Nothing in the model shows rows; a page reads the `restructured`
-  flag and the `structure` list of the changeset.
-- JSON origins from text. Parse the JSON before handing it over.
-- `context` together with `ref` selecting nodes: the model puts the node next to the reference.
+| refused because | message |
+|---|---|
+| nothing to copy | `nothing to insert for '<ref>'` |
+| `ref` names no array (JSON) | `'<ref>' selects no array` |
+| readonly data | `'<ref>' is readonly and cannot be inserted into` |
+| next to an attribute | `nodes cannot be inserted next to an attribute` |
 
-Compared on the same data (three `item` elements and a `group`) the two give the same result for the
-default insert, `at` with `before` and `after`, `origin` with and without `keep-values`, and a `ref`
-that selects nothing with an `origin` (also a multi-step one). They differ for an `at` out of range
-(clamped in the model, no insert on a page) and for `context` together with a `ref` that selects
-nodes (next to the reference in the model, appended to the in-scope node on a page).
+**What only a page does.** The model reports what changed as a changeset (`structure`,
+`restructured`); everything below needs a page, and is not part of `insert()`:
 
-Both go through the same primitives where there is the same job: `insertIntoArray()` for JSON,
-`emptied()`/`emptiedJson()` for the cleared copy, `structureChanged()` to tell the model which nodes
+- Setting the `index` of a repeat (`at="index('id')"` or the enclosing repeat), and the `insert`,
+  `index-changed` and `execute-action` events which repeats use for their rows.
+- `origin="#repeat-id"`, the data template of a repeat in create-nodes mode, and creating the
+  missing parent steps of a `ref` there.
+- JSON from `<template>` elements in the markup (`template="id"` or inline), and `fx-append`, which
+  builds a node from the markup of a template, and `fx-insertchild`, which creates an element by
+  name.
+
+A server which runs the actions of a page has to hand such an `origin` over as a node or a value.
+
+Both go through the same primitives: `insertIntoArray()` for JSON, `emptied()`/`emptiedJson()` for
+the cleared copy, `clampedIndex()` for `at`, `structureChanged()` to tell the model which nodes
 came or went (it records their element names for the page, `structureNames`), and
 `refuseReadonly()`/`isReadonly()` for readonly data.
 
 ## What is not done
 
 - `fx-insert` still places nodes itself (repeat index, templates, create-nodes); the model's
-  `insert()` has its own placement, see [insert in the model and on a page](#insert-in-the-model-and-on-a-page).
-  Page actions do not build the plain definitions yet. The same holds for `fx-append`,
-  `fx-insertchild` and `fx-setattribute`, which still change the data themselves.
+  `insert()` is held to the same results by a parity test, see [insert in the model and on a
+  page](#insert-in-the-model-and-on-a-page). Page actions do not build the plain definitions yet. The
+  same holds for `fx-append`, `fx-insertchild` and `fx-setattribute`, which still change the data
+  themselves and have no parity test yet.
 - `fx-submission` has its own pipeline next to `submitData()` (`src/model/submission.js`). Only the
   relevance filter (`relevantCopy()`) is shared; the page-only `replace` modes, events and headers
   are not.
