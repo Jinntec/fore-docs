@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Tutorial on Fore Documentation</title><link>https://jinntec.github.io/fore-docs/tags/tutorial/</link><description>Recent content in Tutorial on Fore Documentation</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Fri, 10 Jun 2022 12:48:37 +0200</lastBuildDate><atom:link href="https://jinntec.github.io/fore-docs/tags/tutorial/index.xml" rel="self" type="application/rss+xml"/><item><title>Where to go from here</title><link>https://jinntec.github.io/fore-docs/getstarted/where/</link><pubDate>Fri, 10 Jun 2022 12:48:37 +0200</pubDate><guid>https://jinntec.github.io/fore-docs/getstarted/where/</guid><description>&lt;p>This tutorial only touched the surface of the possibilities. To further learn about Fore the following
+resources are recommended:&lt;/p>
+&lt;ul>
+&lt;li>The &lt;a href="https://jinntec.github.io/Fore/doc/demos.html" target="_blank">Demos&lt;/a>. Fore evolves along the demos and they will show the latest in live running examples along
+with the source code. Running through them will give you an impression of what can be done and how.&lt;/li>
+&lt;li>The &lt;a href="../../elements/">Element Reference&lt;/a> describes all Fore elements in more detail and also links to
+the live demos.&lt;/li>
+&lt;li>For those interested in the inner workings of Fore the &lt;a href="../../architecture/">Architecture&lt;/a> section should have some answers.&lt;/li>
+&lt;/ul></description></item></channel></rss>
