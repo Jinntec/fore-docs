@@ -236,9 +236,9 @@ new node the facets of the binds which select it.
 | origin | an XPath expression selecting the node to copy, a node (XML), or any value (JSON: taken as it is, the string `'{...}'` is no JSON literal) | the same, and a JSON literal (`origin="{...}"`), a lens (`origin="?a?b"`), `template="id"` or an inline `<template>` with JSON, and `origin="#repeat-id"` (the data template of a repeat in create-nodes mode) |
 | no origin | the last selected node or array member is copied and emptied, unless `keepValues` | the same |
 | `position` | `before`, `after` | `before`, `after`; for JSON arrays also `first`, `last` |
-| `at` | 1-based, a number or an expression, clamped to what exists | 1-based expression; not clamped for XML |
+| `at` | 1-based, a number or an expression, clamped to what exists: `at=5` of 3 nodes appends, `at=0` inserts first | 1-based expression. Out of range (`at=5` of 3 nodes, `at=0`) inserts nothing and logs an XPath error (`count(preceding::*)` on a sequence) |
 | `context` | only where `ref` selects nothing: the node the new one is appended to (default: the root) | takes precedence over `ref`. With `position="after"` and a `ref` the node is appended to the in-scope node, not put after the reference |
-| `ref` selects nothing | appended to `context` or the root. A multi-step `ref` (`a/b`) does not create `a` | the same, and in create-nodes mode the missing parent steps are created |
+| `ref` selects nothing | appended to `context` or the root. A multi-step `ref` (`a/b`) does not create `a`. Without an `origin` nothing can be copied: the data stays and `errors` says so | the same, and in create-nodes mode the missing parent steps are created. Without an `origin` nothing happens, silently |
 | repeats | none: `index()` is UI state, set by the caller | sets the `index` of the repeat of `at="index('id')"` or the enclosing repeat to the new row |
 | events | none, the changeset says what changed | `execute-action`, `insert` and `index-changed`, which repeats use for their rows (windows, index) |
 | readonly data | refused, listed in `errors` of the result | refused with a console warning |
@@ -255,6 +255,12 @@ What is **not possible** in the standalone model, and where to put it instead:
   flag and the `structure` list of the changeset.
 - JSON origins from text. Parse the JSON before handing it over.
 - `context` together with `ref` selecting nodes: the model puts the node next to the reference.
+
+Compared on the same data (three `item` elements and a `group`) the two give the same result for the
+default insert, `at` with `before` and `after`, `origin` with and without `keep-values`, and a `ref`
+that selects nothing with an `origin` (also a multi-step one). They differ for an `at` out of range
+(clamped in the model, no insert on a page) and for `context` together with a `ref` that selects
+nodes (next to the reference in the model, appended to the in-scope node on a page).
 
 Both go through the same primitives where there is the same job: `insertIntoArray()` for JSON,
 `emptied()`/`emptiedJson()` for the cleared copy, `structureChanged()` to tell the model which nodes
