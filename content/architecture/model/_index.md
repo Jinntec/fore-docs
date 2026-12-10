@@ -219,10 +219,57 @@ Listed in `CHANGELOG.md`; the ones that can change what a form shows or accepts:
   minor one.
 - **Merge into `dev` after review** of the pull request by a second person.
 
+## Insert in the model and on a page
+
+The model has one method for inserting, `insert(spec)`; a page has `fx-insert`, `fx-append` and
+`fx-insertchild`. This is not an oversight. The model takes data in and gives changes out: it knows
+nodes and values, and no page, repeats or templates. What the page actions do beyond placing a copy
+of a node is the work of the page, and the model reports its result as a changeset (`structure`,
+`restructured`) instead.
+
+`insert(spec)` takes `ref`, `origin`, `at`, `position` (`before` or `after`), `context` and
+`keepValues`. It copies a node (XML) or a value (JSON) next to the node `ref` selects, and gives the
+new node the facets of the binds which select it.
+
+| | model `insert()` | `fx-insert` on a page |
+|---|---|---|
+| origin | an XPath expression selecting the node to copy, a node (XML), or any value (JSON: taken as it is, the string `'{...}'` is no JSON literal) | the same, and a JSON literal (`origin="{...}"`), a lens (`origin="?a?b"`), `template="id"` or an inline `<template>` with JSON, and `origin="#repeat-id"` (the data template of a repeat in create-nodes mode) |
+| no origin | the last selected node or array member is copied and emptied, unless `keepValues` | the same |
+| `position` | `before`, `after` | `before`, `after`; for JSON arrays also `first`, `last` |
+| `at` | 1-based, a number or an expression, clamped to what exists | 1-based expression; not clamped for XML |
+| `context` | only where `ref` selects nothing: the node the new one is appended to (default: the root) | takes precedence over `ref`. With `position="after"` and a `ref` the node is appended to the in-scope node, not put after the reference |
+| `ref` selects nothing | appended to `context` or the root. A multi-step `ref` (`a/b`) does not create `a` | the same, and in create-nodes mode the missing parent steps are created |
+| repeats | none: `index()` is UI state, set by the caller | sets the `index` of the repeat of `at="index('id')"` or the enclosing repeat to the new row |
+| events | none, the changeset says what changed | `execute-action`, `insert` and `index-changed`, which repeats use for their rows (windows, index) |
+| readonly data | refused, listed in `errors` of the result | refused with a console warning |
+| attributes | no insert next to an attribute (error) | not supported either |
+| result | the changeset | the paths of the new nodes, then a refresh of the page |
+
+What is **not possible** in the standalone model, and where to put it instead:
+
+- Inserting from the data template of a repeat (`origin="#repeat"`), and `fx-append`, which builds a
+  node from the markup of a template. Pass the node or value as `origin`.
+- Creating the missing parents of the new node (create-nodes), and `fx-insertchild` (an element by
+  name). Create the structure first, or insert a node which has it.
+- Moving the index of a repeat. Nothing in the model shows rows; a page reads the `restructured`
+  flag and the `structure` list of the changeset.
+- JSON origins from text. Parse the JSON before handing it over.
+- `context` together with `ref` selecting nodes: the model puts the node next to the reference.
+
+Both go through the same primitives where there is the same job: `insertIntoArray()` for JSON,
+`emptied()`/`emptiedJson()` for the cleared copy, `structureChanged()` to tell the model which nodes
+came or went (it records their element names for the page, `structureNames`), and
+`refuseReadonly()`/`isReadonly()` for readonly data.
+
 ## What is not done
 
 - `fx-insert` still places nodes itself (repeat index, templates, create-nodes); the model's
-  `insert()` has its own placement. Page actions do not build the plain definitions yet.
+  `insert()` has its own placement, see [insert in the model and on a page](#insert-in-the-model-and-on-a-page).
+  Page actions do not build the plain definitions yet. The same holds for `fx-append`,
+  `fx-insertchild` and `fx-setattribute`, which still change the data themselves.
+- `fx-submission` has its own pipeline next to `submitData()` (`src/model/submission.js`). Only the
+  relevance filter (`relevantCopy()`) is shared; the page-only `replace` modes, events and headers
+  are not.
 - Not in the model: `fx-var`, `event()`, undo, custom function libraries.
 - Not covered by the properties: `initial`, expressions depending on more than the instances
   (`now()`, host functions), cycles (rejected), a few JSON
