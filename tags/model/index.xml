@@ -337,4 +337,16 @@ necessary.&lt;/p>
 &lt;h2 id="validation">Validation&lt;/h2>
 &lt;p>With &lt;code>validate=&amp;quot;true&amp;quot;&lt;/code> (the default) the submission checks the data it is about to send before the request is made.
 If any of that data is invalid (&lt;code>constraint&lt;/code>, &lt;code>required&lt;/code>, or an invalid native widget value) the submission is aborted,
-no request is sent and &lt;code>submit-error&lt;/code> is dispatched.&lt;/p></description></item></channel></rss>
+no request is sent and &lt;code>submit-error&lt;/code> is dispatched.&lt;/p></description></item><item><title>The model</title><link>https://jinntec.github.io/fore-docs/architecture/model/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://jinntec.github.io/fore-docs/architecture/model/</guid><description>&lt;h1 id="the-model-of-fore-what-changed-compared-to-dev">The model of Fore: what changed compared to &lt;code>dev&lt;/code>&lt;/h1>
+&lt;p>Branch &lt;code>model-changesets&lt;/code>, 28 commits on top of &lt;code>dev&lt;/code> (which has not moved since). This describes the
+architecture before and after, what the new one buys, what it costs, and what is left. The rules the
+model follows are in &lt;code>doc/model-semantics.md&lt;/code>, the working log in
+&lt;code>doc/model-changesets-plan.md&lt;/code>, user-visible changes in &lt;code>CHANGELOG.md&lt;/code>
+(section &lt;em>Unreleased&lt;/em>).&lt;/p>
+&lt;h2 id="in-one-paragraph">In one paragraph&lt;/h2>
+&lt;p>On &lt;code>dev&lt;/code> the model is custom elements: &lt;code>fx-model&lt;/code>, &lt;code>fx-bind&lt;/code> and the model items are tied to the
+page, and every change reaches the UI by the model calling into it. On this branch the model is a
+module (&lt;code>src/model/&lt;/code>) that knows nothing of the page. It computes, and it returns what happened as a
+&lt;strong>changeset&lt;/strong>. &lt;code>fx-model&lt;/code> and &lt;code>fx-bind&lt;/code> became thin elements around that module, &lt;code>fx-fore&lt;/code> refreshes
+from the changesets, and the same module runs in Node without a browser: with actions, submissions
+and injected network and storage.&lt;/p></description></item></channel></rss>
