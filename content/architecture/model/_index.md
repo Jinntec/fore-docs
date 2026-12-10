@@ -242,7 +242,7 @@ new node the facets of the binds which select it.
 | repeats | none: `index()` is UI state, set by the caller | sets the `index` of the repeat of `at="index('id')"` or the enclosing repeat to the new row |
 | events | none, the changeset says what changed | `execute-action`, `insert` and `index-changed`, which repeats use for their rows (windows, index) |
 | readonly data | refused, listed in `errors` of the result | refused with a console warning |
-| attributes | no insert next to an attribute (error) | not supported either |
+| attributes | no insert next to an attribute (error) | |
 | result | the changeset | the paths of the new nodes, then a refresh of the page |
 
 What is **not possible** in the standalone model, and where to put it instead:
