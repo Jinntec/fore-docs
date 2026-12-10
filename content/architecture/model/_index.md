@@ -272,6 +272,15 @@ the cleared copy, `clampedIndex()` for `at`, `structureChanged()` to tell the mo
 came or went (it records their element names for the page, `structureNames`), and
 `refuseReadonly()`/`isReadonly()` for readonly data.
 
+### Delete and setvalue
+
+`fx-delete` and `fx-setvalue` are held to the model's `delete` and `setvalue` by
+`test/delete-parity.test.js` and `test/setvalue-parity.test.js` in the same way, for XML and JSON
+data, readonly data included (`'<ref>' is readonly and cannot be deleted` / `... written to`). Two
+rules the model shares with the page: the `value` of a `setvalue` is evaluated at the node it
+writes to, and a value which is a JSON member writes the member's value. A `ref` which selects
+nothing does nothing and says nothing, as does a `delete` of the root element.
+
 ## What is not done
 
 - `fx-insert` still places nodes itself (repeat index, templates, create-nodes); the model's
