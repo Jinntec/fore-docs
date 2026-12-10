@@ -291,13 +291,26 @@ attribute is `../item[2]/@x`. A readonly element or attribute is refused with
 `'<ref>' is readonly and cannot be written to`; `ref` selecting something which is no element says
 `referenced item is not an element`.
 
+### Insertchild and append
+
+`insertChild({parent, child, position})` of the model (action type `insertchild`) does what
+`fx-insertchild` with a `child` does: it creates an empty element in the namespace of `parent`, as its
+first or last child; `{expr}` parts of the name are evaluated at the context.
+`test/insertchild-parity.test.js` holds both to the same data and messages
+(`parent '<expr>' does not select an element`, `'<name>' is not a valid element name`,
+`'<parent>' is readonly and cannot be inserted into`). With an `origin`, `fx-insertchild` is an
+`fx-insert` and is covered by its tests.
+
+`fx-append` is page only and has no model counterpart: it builds the new node from the markup of the
+`fx-repeat` template, which a model without a page does not have. Use `fx-insert` for what a server
+has to repeat.
+
 ## What is not done
 
 - `fx-insert` still places nodes itself (repeat index, templates, create-nodes); the model's
   `insert()` is held to the same results by a parity test, see [insert in the model and on a
   page](#insert-in-the-model-and-on-a-page). Page actions do not build the plain definitions yet. The
-  same holds for `fx-append` and `fx-insertchild`, which still change the data
-  themselves and have no parity test yet.
+  same holds for `fx-append`, which is page only (see below).
 - `fx-submission` has its own pipeline next to `submitData()` (`src/model/submission.js`). Only the
   relevance filter (`relevantCopy()`) is shared; the page-only `replace` modes, events and headers
   are not.
