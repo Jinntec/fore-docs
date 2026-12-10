@@ -184,6 +184,41 @@ those using `index()`, `depends()`, `event()`, `now()`, `random()` or a function
 own. With all 1000 rows calculating through `index()` or such a function, an insert takes about
 170 to 180 instead of 115 to 120 ms, a delete about 270 instead of 210 ms.
 
+### Larger forms with a sum and four kinds of binds
+
+A second benchmark, to see how the numbers grow: a repeat of N rows, each with a `calculate`
+(`qty * price`), a `required` and a `constraint` on `qty`, a `readonly` depending on a value, and a
+`sum()` over all rows. Milliseconds per action, medians of three runs, headless Chrome, the same
+test file on both branches:
+
+| rows | | load | setvalue | insert | delete |
+|---|---|---|---|---|---|
+| 200 | dev | 185 | 31 | 27 | 9 |
+| 200 | branch | 157 | 22 | 24 | 11 |
+| 1000 | dev | 1088 | 66 | 78 | 40 |
+| 1000 | branch | 525 | 56 | 68 | 48 |
+| 3000 | dev | 6219 | 142 | 211 | 116 |
+| 3000 | branch | 1390 | 125 | 201 | 166 |
+
+- **Load** is 1.2 to 4.5 times faster, and the gap grows with the size: `dev` is not linear here.
+- **Setvalue** is on par. It was up to 1.8 times slower until a facet whose reads depend on values
+  (`sum(x[...])`, `!`, `if`) stopped removing and adding all its dependency edges each time it was
+  computed: the graph keeps its edges as lists, so that was quadratic. Only the edges which differ
+  are changed now (`rewireFacet()`).
+- **Insert** is on par with `dev`, **delete** takes about 1.2 to 1.4 times as long, with new rows
+  getting their facets, which on `dev` they did not. Both selected everything anew after nodes came
+  or went. Now a bind whose `ref` is a plain path of child and attribute steps (`qty`, `a/b/@c`)
+  reuses what it selected below every row which did not change: the model knows the nodes nodes
+  came or went below, and their ancestors, and only these are selected anew. Paths of nodes are
+  built from the path of their parent while the rebuild runs. Binds with predicates, `..` or other
+  axes select anew, as does a rebuild which does not know where nodes changed.
+
+What is left of a delete at 3000 rows is entering every selected node with its facets into the
+dependency graph again. Positional paths (`item[2]`) shift for all rows after the changed one, so
+the graph is built again as a whole. Keeping it between rebuilds needs a graph keyed by node
+instead of by path; this is not done. `test/rebuild-reuse.test.js` pins that new and old rows get
+their facets and that a child added to an old row is still selected.
+
 ## What existing pages notice
 
 Listed in `CHANGELOG.md`; the ones that can change what a form shows or accepts:
