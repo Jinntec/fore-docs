@@ -281,12 +281,22 @@ rules the model shares with the page: the `value` of a `setvalue` is evaluated a
 writes to, and a value which is a JSON member writes the member's value. A `ref` which selects
 nothing does nothing and says nothing, as does a `delete` of the root element.
 
+### Toggleboolean and setattribute
+
+`fx-toggleboolean` and `fx-setattribute` are held to the model by
+`test/toggle-setattribute-parity.test.js`. Both do nothing, quietly, if `ref` selects no node. The
+`name` (`{expr}` parts) and `value` of a `setattribute` are evaluated at the element the attribute
+is set on, like the `value` of a `setvalue` at its bound node: from `item[1]` the sibling's
+attribute is `../item[2]/@x`. A readonly element or attribute is refused with
+`'<ref>' is readonly and cannot be written to`; `ref` selecting something which is no element says
+`referenced item is not an element`.
+
 ## What is not done
 
 - `fx-insert` still places nodes itself (repeat index, templates, create-nodes); the model's
   `insert()` is held to the same results by a parity test, see [insert in the model and on a
   page](#insert-in-the-model-and-on-a-page). Page actions do not build the plain definitions yet. The
-  same holds for `fx-append`, `fx-insertchild` and `fx-setattribute`, which still change the data
+  same holds for `fx-append` and `fx-insertchild`, which still change the data
   themselves and have no parity test yet.
 - `fx-submission` has its own pipeline next to `submitData()` (`src/model/submission.js`). Only the
   relevance filter (`relevantCopy()`) is shared; the page-only `replace` modes, events and headers
