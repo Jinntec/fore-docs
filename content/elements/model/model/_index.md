@@ -49,8 +49,48 @@ to add an `id` attribute for identification.
 
 | Name | Description | Default |
 |------|--------------|---------|
-| undo | boolean attribute - if present, enables the model's UndoManager so `<fx-undo>`, `<fx-redo>` and `<fx-commit-history>` actions have something to act on. Leaving it off avoids the bookkeeping cost of cloning instance data for forms that don't need undo/redo. | false |
-| undo-depth | maximum number of history entries the UndoManager retains once `undo` is enabled. Only takes effect when given a valid positive number. | - |
+| undo | boolean attribute - if present, enables [undo and redo](#undo-and-redo) for this model. Without it no instance data is ever copied for the history. | false |
+| undo-depth | maximum number of steps kept. Only takes effect together with `undo` and a positive number. | 50 |
+| undo-instances | space-separated ids of the instances undo applies to. `default` names the first instance. Only takes effect together with `undo`. | all instances |
+
+## Undo and redo
+
+With the `undo` attribute the model keeps a history of its instance data, which the
+[`<fx-undo>`](/elements/actions/undo), [`<fx-redo>`](/elements/actions/redo) and
+[`<fx-commit-history>`](/elements/actions/commit-history) actions work on.
+
+A step is
+
+* one outermost action - everything an `<fx-action>` changes is undone at once
+* the typing in a control, until the control loses the focus or `<fx-commit-history>` runs
+* an upload, or reordering by drag and drop
+
+A change of data after an undo discards the steps which could have been redone.
+
+### Limiting undo to some instances
+
+An application often keeps data which undo should not touch, such as the selected tab, a
+search term or a large lookup list. List the instances which undo applies to:
+
+```html
+<fx-model undo undo-instances="order">
+    <fx-instance id="order" src="order.xml"></fx-instance>
+    <fx-instance id="ui" src="ui.xml"></fx-instance>
+    <fx-instance id="products" src="products.xml"></fx-instance>
+</fx-model>
+```
+
+* Only the listed instances are copied and restored, which keeps the history small.
+* A change which leaves all of them as they were is no step, and what was undone can still be redone.
+* List all instances which one action changes together, eg. `undo-instances="order stock"`. An
+  instance which is not listed stays as it is on undo.
+* An id which no instance of the model has is reported on the console.
+
+A nested `<fx-fore>` whose model has no instances of its own uses the history of the model
+around it, and therefore its settings.
+
+For keyboard shortcuts see the `keyboard-shortcuts` attribute of
+[`<fx-fore>`](/elements/fore).
 
 ## Events
 
