@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Elements Actions on Fore Documentation</title><link>https://jinntec.github.io/fore-docs/tags/elements-actions/</link><description>Recent content in Elements Actions on Fore Documentation</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Mon, 16 Jan 2023 12:00:00 +0100</lastBuildDate><atom:link href="https://jinntec.github.io/fore-docs/tags/elements-actions/index.xml" rel="self" type="application/rss+xml"/><item><title>&lt;fx-append></title><link>https://jinntec.github.io/fore-docs/elements/actions/append/</link><pubDate>Tue, 14 Dec 2021 17:41:11 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/actions/append/</guid><description>&lt;h2 id="description">Description&lt;/h2>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Elements Actions on Fore Documentation</title><link>https://jinntec.github.io/fore-docs/tags/elements-actions/</link><description>Recent content in Elements Actions on Fore Documentation</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Mon, 14 Dec 2026 12:00:00 +0100</lastBuildDate><atom:link href="https://jinntec.github.io/fore-docs/tags/elements-actions/index.xml" rel="self" type="application/rss+xml"/><item><title>&lt;fx-append></title><link>https://jinntec.github.io/fore-docs/elements/actions/append/</link><pubDate>Tue, 14 Dec 2021 17:41:11 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/actions/append/</guid><description>&lt;h2 id="description">Description&lt;/h2>
 &lt;p>Appends an entry to an &lt;code>fx-repeat&lt;/code>.&lt;/p>
 &lt;blockquote>
 &lt;p>Note: this is deprecated. Please use &lt;code>fx-insert&lt;/code>.&lt;/p>
@@ -418,6 +418,36 @@ e.g. &lt;code>&amp;lt;fx-message level=&amp;quot;error&amp;quot; appearance=&amp
 &lt;h3 id="examples">Examples&lt;/h3>
 &lt;ul>
 &lt;li>&lt;a href="https://jinntec.github.io/Fore/demo/reset.html">Reset Action&lt;/a>&lt;/li>
+&lt;/ul></description></item><item><title>&lt;fx-undo></title><link>https://jinntec.github.io/fore-docs/elements/actions/undo/</link><pubDate>Mon, 14 Dec 2026 12:00:00 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/actions/undo/</guid><description>&lt;h3 id="description">Description&lt;/h3>
+&lt;p>Restores the instance data as it was before the last step, then recalculates and refreshes.&lt;/p>
+&lt;p>Needs the &lt;code>undo&lt;/code> attribute on &lt;a href="https://jinntec.github.io/fore-docs/elements/model/model">&lt;code>&amp;lt;fx-model&amp;gt;&lt;/code>&lt;/a>, which also
+describes &lt;a href="https://jinntec.github.io/fore-docs/elements/model/model#undo-and-redo">what a step is&lt;/a>. Without a step to undo nothing happens.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-html" data-lang="html">&lt;span style="display:flex;">&lt;span>&amp;lt;&lt;span style="color:#f92672">fx-trigger&lt;/span>&amp;gt;
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &amp;lt;&lt;span style="color:#f92672">button&lt;/span>&amp;gt;Undo&amp;lt;/&lt;span style="color:#f92672">button&lt;/span>&amp;gt;
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &amp;lt;&lt;span style="color:#f92672">fx-undo&lt;/span>&amp;gt;&amp;lt;/&lt;span style="color:#f92672">fx-undo&lt;/span>&amp;gt;
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&amp;lt;/&lt;span style="color:#f92672">fx-trigger&lt;/span>&amp;gt;
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h3 id="attributes">Attributes&lt;/h3>
+&lt;p>Only the &lt;a href="https://jinntec.github.io/fore-docs/elements/actions">common action attributes&lt;/a>.&lt;/p>
+&lt;h3 id="events">Events&lt;/h3>
+&lt;table>
+ &lt;thead>
+ &lt;tr>
+ &lt;th>Event&lt;/th>
+ &lt;th>Description&lt;/th>
+ &lt;th>Details&lt;/th>
+ &lt;/tr>
+ &lt;/thead>
+ &lt;tbody>
+ &lt;tr>
+ &lt;td>undo-done&lt;/td>
+ &lt;td>dispatched after a step was undone&lt;/td>
+ &lt;td>&lt;code>canUndo&lt;/code>, &lt;code>canRedo&lt;/code>&lt;/td>
+ &lt;/tr>
+ &lt;/tbody>
+&lt;/table>
+&lt;h3 id="examples">Examples&lt;/h3>
+&lt;ul>
+&lt;li>&lt;a href="https://jinntec.github.io/Fore/demo/undo-redo.html">Undo and redo&lt;/a>&lt;/li>
 &lt;/ul></description></item><item><title>&lt;fx-send></title><link>https://jinntec.github.io/fore-docs/elements/actions/send/</link><pubDate>Tue, 14 Dec 2021 17:41:11 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/actions/send/</guid><description>&lt;h3 id="description">Description&lt;/h3>
 &lt;p>Triggers a submission. Submission with given id must exist otherwise
 error is thrown.&lt;/p>
@@ -445,7 +475,48 @@ error is thrown.&lt;/p>
  &lt;/tbody>
 &lt;/table>
 &lt;blockquote>
-&lt;p>Attributes that overwrite submission attributes are set once per execution. Calling the same submission again without such an attribute falls back to the value on &lt;code>fx-submission&lt;/code> element.&lt;/p></description></item><item><title>&lt;fx-setfocus></title><link>https://jinntec.github.io/fore-docs/elements/actions/setfocus/</link><pubDate>Fri, 12 Aug 2022 12:00:00 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/actions/setfocus/</guid><description>&lt;h3 id="description">Description&lt;/h3>
+&lt;p>Attributes that overwrite submission attributes are set once per execution. Calling the same submission again without such an attribute falls back to the value on &lt;code>fx-submission&lt;/code> element.&lt;/p></description></item><item><title>&lt;fx-redo></title><link>https://jinntec.github.io/fore-docs/elements/actions/redo/</link><pubDate>Mon, 14 Dec 2026 12:00:00 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/actions/redo/</guid><description>&lt;h3 id="description">Description&lt;/h3>
+&lt;p>Applies the last undone step again, then recalculates and refreshes.&lt;/p>
+&lt;p>Needs the &lt;code>undo&lt;/code> attribute on &lt;a href="https://jinntec.github.io/fore-docs/elements/model/model">&lt;code>&amp;lt;fx-model&amp;gt;&lt;/code>&lt;/a>, which also
+describes &lt;a href="https://jinntec.github.io/fore-docs/elements/model/model#undo-and-redo">what a step is&lt;/a>. Without a step to redo nothing happens.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-html" data-lang="html">&lt;span style="display:flex;">&lt;span>&amp;lt;&lt;span style="color:#f92672">fx-trigger&lt;/span>&amp;gt;
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &amp;lt;&lt;span style="color:#f92672">button&lt;/span>&amp;gt;Redo&amp;lt;/&lt;span style="color:#f92672">button&lt;/span>&amp;gt;
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &amp;lt;&lt;span style="color:#f92672">fx-redo&lt;/span>&amp;gt;&amp;lt;/&lt;span style="color:#f92672">fx-redo&lt;/span>&amp;gt;
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&amp;lt;/&lt;span style="color:#f92672">fx-trigger&lt;/span>&amp;gt;
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h3 id="attributes">Attributes&lt;/h3>
+&lt;p>Only the &lt;a href="https://jinntec.github.io/fore-docs/elements/actions">common action attributes&lt;/a>.&lt;/p>
+&lt;h3 id="events">Events&lt;/h3>
+&lt;table>
+ &lt;thead>
+ &lt;tr>
+ &lt;th>Event&lt;/th>
+ &lt;th>Description&lt;/th>
+ &lt;th>Details&lt;/th>
+ &lt;/tr>
+ &lt;/thead>
+ &lt;tbody>
+ &lt;tr>
+ &lt;td>redo-done&lt;/td>
+ &lt;td>dispatched after a step was redone&lt;/td>
+ &lt;td>&lt;code>canUndo&lt;/code>, &lt;code>canRedo&lt;/code>&lt;/td>
+ &lt;/tr>
+ &lt;/tbody>
+&lt;/table>
+&lt;h3 id="examples">Examples&lt;/h3>
+&lt;ul>
+&lt;li>&lt;a href="https://jinntec.github.io/Fore/demo/undo-redo.html">Undo and redo&lt;/a>&lt;/li>
+&lt;/ul></description></item><item><title>&lt;fx-commit-history></title><link>https://jinntec.github.io/fore-docs/elements/actions/commit-history/</link><pubDate>Mon, 14 Dec 2026 12:00:00 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/actions/commit-history/</guid><description>&lt;h3 id="description">Description&lt;/h3>
+&lt;p>Draws a line in the undo history. It changes no data and creates no step.&lt;/p>
+&lt;p>Typing in a control is one step until the control loses the focus. &lt;code>&amp;lt;fx-commit-history&amp;gt;&lt;/code> ends
+that step early, so that the next keystroke starts a new one, eg. for a checkpoint in a long
+text.&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-html" data-lang="html">&lt;span style="display:flex;">&lt;span>&amp;lt;&lt;span style="color:#f92672">fx-trigger&lt;/span>&amp;gt;
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &amp;lt;&lt;span style="color:#f92672">button&lt;/span>&amp;gt;Checkpoint&amp;lt;/&lt;span style="color:#f92672">button&lt;/span>&amp;gt;
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> &amp;lt;&lt;span style="color:#f92672">fx-commit-history&lt;/span>&amp;gt;&amp;lt;/&lt;span style="color:#f92672">fx-commit-history&lt;/span>&amp;gt;
+&lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>&amp;lt;/&lt;span style="color:#f92672">fx-trigger&lt;/span>&amp;gt;
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>With the &lt;code>clear&lt;/code> attribute it forgets the whole history, both undo and redo. Use this where
+the data is exchanged for something undo must not lead back to, such as another document. The
+action chain it is part of does not become a step either.&lt;/p></description></item><item><title>&lt;fx-setfocus></title><link>https://jinntec.github.io/fore-docs/elements/actions/setfocus/</link><pubDate>Fri, 12 Aug 2022 12:00:00 +0100</pubDate><guid>https://jinntec.github.io/fore-docs/elements/actions/setfocus/</guid><description>&lt;h3 id="description">Description&lt;/h3>
 &lt;p>Sets the focus to a control with given id. If the id
 is within an repeat it will look for the active repeatitem
 and search that for the control.&lt;/p>
